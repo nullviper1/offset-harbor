@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "Code": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$",
+      "type": "string"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "offset": {
+          "$ref": "#/$defs/Nat"
+        },
+        "effect": {
+          "$ref": "#/$defs/Code"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/Hash"
+        },
+        "state": {
+          "enum": [
+            "applied",
+            "pending",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "guard_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Nat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "items": {
+            "$ref": "#/$defs/Code"
+          },
+          "maxItems": 8,
+          "title": "After",
+          "type": "array"
+        }
+      },
+      "required": [
+        "offset",
+        "effect",
+        "fingerprint",
+        "state",
+        "guard_ms",
+        "after"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "Nat": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Part": {
+      "maximum": 511,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Partition": {
+      "additionalProperties": false,
+      "properties": {
+        "partition": {
+          "$ref": "#/$defs/Part"
+        },
+        "start": {
+          "$ref": "#/$defs/Nat"
+        },
+        "end": {
+          "$ref": "#/$defs/Nat"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/Nat"
+        },
+        "lag_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Nat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "maxItems": 16000,
+          "title": "Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "partition",
+        "start",
+        "end",
+        "checkpoint",
+        "lag_ms",
+        "source_hash",
+        "events"
+      ],
+      "title": "Partition",
+      "type": "object"
+    },
+    "Positive": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "offset-harbor/v1",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "group": {
+      "$ref": "#/$defs/Code"
+    },
+    "topic": {
+      "$ref": "#/$defs/Code"
+    },
+    "epoch": {
+      "$ref": "#/$defs/Positive"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "partition_count": {
+      "maximum": 512,
+      "minimum": 1,
+      "title": "Partition Count",
+      "type": "integer"
+    },
+    "rto_ms": {
+      "maximum": 86400000,
+      "minimum": 1,
+      "title": "Rto Ms",
+      "type": "integer"
+    },
+    "rpo_ms": {
+      "$ref": "#/$defs/Nat"
+    },
+    "startup_ms": {
+      "$ref": "#/$defs/Nat"
+    },
+    "step_ms": {
+      "$ref": "#/$defs/Positive"
+    },
+    "partitions": {
+      "items": {
+        "$ref": "#/$defs/Partition"
+      },
+      "maxItems": 512,
+      "minItems": 1,
+      "title": "Partitions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_id",
+    "group",
+    "topic",
+    "epoch",
+    "complete",
+    "partition_count",
+    "rto_ms",
+    "rpo_ms",
+    "startup_ms",
+    "step_ms",
+    "partitions"
+  ],
+  "title": "Packet",
+  "type": "object"
+}

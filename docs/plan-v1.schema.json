@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "Code": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$",
+      "type": "string"
+    },
+    "Hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "Nat": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Part": {
+      "maximum": 511,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "PlanStep": {
+      "additionalProperties": false,
+      "properties": {
+        "partition": {
+          "$ref": "#/$defs/Part"
+        },
+        "lower": {
+          "$ref": "#/$defs/Nat"
+        },
+        "upper": {
+          "$ref": "#/$defs/Nat"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/Nat"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Nat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replay": {
+          "title": "Replay",
+          "type": "integer"
+        },
+        "conflict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Code"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "partition",
+        "lower",
+        "upper",
+        "checkpoint",
+        "selected",
+        "replay",
+        "conflict"
+      ],
+      "title": "PlanStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "enum": [
+        "blocked",
+        "pending"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "risk": {
+      "title": "Risk",
+      "type": "integer"
+    },
+    "reasons": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "positions": {
+      "items": {
+        "$ref": "#/$defs/PlanStep"
+      },
+      "title": "Positions",
+      "type": "array"
+    },
+    "schedule": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/Code"
+        },
+        "type": "array"
+      },
+      "title": "Schedule",
+      "type": "array"
+    },
+    "pending": {
+      "title": "Pending",
+      "type": "integer"
+    },
+    "duration_ms": {
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "lag_ms": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Nat"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cycle_or_waiting": {
+      "items": {
+        "$ref": "#/$defs/Code"
+      },
+      "title": "Cycle Or Waiting",
+      "type": "array"
+    },
+    "expected": {
+      "$ref": "#/$defs/Hash"
+    }
+  },
+  "required": [
+    "decision",
+    "rules",
+    "risk",
+    "reasons",
+    "positions",
+    "schedule",
+    "pending",
+    "duration_ms",
+    "lag_ms",
+    "cycle_or_waiting",
+    "expected"
+  ],
+  "title": "Report",
+  "type": "object"
+}

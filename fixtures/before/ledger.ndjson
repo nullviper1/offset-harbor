@@ -1,0 +1,6 @@
+{"offset": 0, "effect": "placed", "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1", "state": "applied", "guard_ms": 0, "after": [], "partition": 0}
+{"offset": 1, "effect": "reserve", "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8", "state": "pending", "guard_ms": null, "after": ["placed"], "partition": 0}
+{"offset": 2, "effect": "prior", "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7", "state": "applied", "guard_ms": 120000, "after": [], "partition": 0}
+{"offset": 0, "effect": "customer", "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46", "state": "applied", "guard_ms": 0, "after": [], "partition": 1}
+{"offset": 1, "effect": "dispatch", "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee", "state": "pending", "guard_ms": null, "after": ["reserve"], "partition": 1}
+{"offset": 2, "effect": "notify", "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49", "state": "pending", "guard_ms": null, "after": ["dispatch"], "partition": 1}

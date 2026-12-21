@@ -1,0 +1,28 @@
+{
+  "schema_id": "offset-harbor/v1",
+  "group": "orders",
+  "topic": "checkout",
+  "epoch": 17,
+  "complete": true,
+  "partition_count": 2,
+  "rto_ms": 90000,
+  "rpo_ms": 500,
+  "startup_ms": 1500,
+  "step_ms": 250,
+  "partitions": [
+    {
+      "partition": 0,
+      "start": 0,
+      "end": 3,
+      "lag_ms": 250,
+      "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f"
+    },
+    {
+      "partition": 1,
+      "start": 0,
+      "end": 3,
+      "lag_ms": 250,
+      "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827"
+    }
+  ]
+}

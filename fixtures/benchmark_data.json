@@ -1,0 +1,1880 @@
+[
+  {
+    "case": "two-lane",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "deadline-edge",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90001,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "expired",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 90000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R2"
+    ]
+  },
+  {
+    "case": "no-guard",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": null,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R2"
+    ]
+  },
+  {
+    "case": "no-watermark",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": null,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R5"
+    ]
+  },
+  {
+    "case": "stale",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 501,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R4"
+    ]
+  },
+  {
+    "case": "rpo-edge",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 500,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "slow",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 40000,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R4"
+    ]
+  },
+  {
+    "case": "wrong-origin",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R1"
+    ]
+  },
+  {
+    "case": "gap",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 0,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R1",
+      "R2"
+    ]
+  },
+  {
+    "case": "incomplete",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": false,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R5"
+    ]
+  },
+  {
+    "case": "missing-partition",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 3,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R5"
+    ]
+  },
+  {
+    "case": "cycle",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R3"
+    ]
+  },
+  {
+    "case": "orphan",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "other"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R3"
+    ]
+  },
+  {
+    "case": "contradiction",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R3"
+    ]
+  },
+  {
+    "case": "unknown",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "unknown",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "R5"
+    ]
+  },
+  {
+    "case": "negative",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": -1,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "noncanonical",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": "true",
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "unexpected-field",
+    "record": {
+      "schema_id": "offset-harbor/v1",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ],
+      "permit": true
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "future-version",
+    "record": {
+      "schema_id": "offset-harbor/v2",
+      "group": "orders",
+      "topic": "checkout",
+      "epoch": 17,
+      "complete": true,
+      "partition_count": 2,
+      "rto_ms": 90000,
+      "rpo_ms": 500,
+      "startup_ms": 1500,
+      "step_ms": 250,
+      "partitions": [
+        {
+          "partition": 0,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 0,
+          "lag_ms": 250,
+          "source_hash": "74b5cd11562ea0812d5f5e8b2fa944d47f4a35595876cb322792835ea59c820f",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "placed",
+              "fingerprint": "f6d6a4f4142a63bd224eed321a25451c2e982b6c2282125c5b7839d5ce4c51c1",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "reserve",
+              "fingerprint": "67f7aadfeb1fdf0b896ba59c5737fbd7008c8444defa380ae62d9b8df055aeb8",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "placed"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "prior",
+              "fingerprint": "a868e167d1843bf9f0e1f26d49caf4f5241bf981e2822525eaa5f6ce80c3d5e7",
+              "state": "applied",
+              "guard_ms": 120000,
+              "after": []
+            }
+          ]
+        },
+        {
+          "partition": 1,
+          "start": 0,
+          "end": 3,
+          "checkpoint": 2,
+          "lag_ms": 250,
+          "source_hash": "1a453257fe483ccccc5c8ecf8ca4b07591a2dfb3c2b31f67c9bd226fe6a16827",
+          "events": [
+            {
+              "offset": 0,
+              "effect": "customer",
+              "fingerprint": "2e11f7f6e11df49ae8edf97db7606b01ced26939b92649a1e4ec5aba38b68c46",
+              "state": "applied",
+              "guard_ms": 0,
+              "after": []
+            },
+            {
+              "offset": 1,
+              "effect": "dispatch",
+              "fingerprint": "8a0cbd636892b4abf8d87d3f2d0ff2a984c273c93f9d94b1edb05123cbc476ee",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "reserve"
+              ]
+            },
+            {
+              "offset": 2,
+              "effect": "notify",
+              "fingerprint": "48b6cbec4fc39f60458fefe4650be63e44e5abdb548f5e3d1c6039a501666b49",
+              "state": "pending",
+              "guard_ms": null,
+              "after": [
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "invalid"
+    ]
+  }
+]

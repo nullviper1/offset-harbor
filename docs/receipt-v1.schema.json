@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "Code": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$",
+      "type": "string"
+    },
+    "Hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "Nat": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/Hash"
+        },
+        "tenant": {
+          "$ref": "#/$defs/Code"
+        },
+        "audience": {
+          "$ref": "#/$defs/Code"
+        },
+        "generation": {
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Generation",
+          "type": "string"
+        },
+        "kind": {
+          "const": "offset-harbor/drill/v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "observed": {
+          "$ref": "#/$defs/Hash"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Nat"
+        },
+        "started": {
+          "$ref": "#/$defs/Nat"
+        },
+        "completed": {
+          "$ref": "#/$defs/Nat"
+        },
+        "duration_ms": {
+          "$ref": "#/$defs/Nat"
+        },
+        "creator": {
+          "$ref": "#/$defs/Code"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/Code"
+        },
+        "operator": {
+          "$ref": "#/$defs/Code"
+        },
+        "witness": {
+          "$ref": "#/$defs/Code"
+        }
+      },
+      "required": [
+        "reference",
+        "tenant",
+        "audience",
+        "generation",
+        "kind",
+        "observed",
+        "epoch",
+        "started",
+        "completed",
+        "duration_ms",
+        "creator",
+        "reviewer",
+        "operator",
+        "witness"
+      ],
+      "title": "Statement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "statement": {
+      "$ref": "#/$defs/Statement"
+    },
+    "signature": {
+      "pattern": "^[0-9a-f]{128}$",
+      "title": "Signature",
+      "type": "string"
+    }
+  },
+  "required": [
+    "statement",
+    "signature"
+  ],
+  "title": "Receipt",
+  "type": "object"
+}

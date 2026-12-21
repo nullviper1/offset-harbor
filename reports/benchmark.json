@@ -1,0 +1,95 @@
+{
+  "outcomes": {
+    "checkpoint_avoidable_holds": 0,
+    "checkpoint_unsafe_starts": 11762,
+    "earliest_avoidable_holds": 0,
+    "earliest_unsafe_starts": 18984,
+    "first_pending_avoidable_holds": 0,
+    "first_pending_unsafe_starts": 3164,
+    "planned_avoidable_holds": 0,
+    "planned_unsafe_starts": 0
+  },
+  "population": {
+    "candidate_starts": 189500,
+    "events": 165474,
+    "no_safe_cut": 3164,
+    "repaired_checkpoints": 8598,
+    "revisited_products": 17129,
+    "safe_restart_exists": 20862,
+    "sessions": 24026,
+    "unique_cut": 20862
+  },
+  "profiles": {
+    "ahead": 4805,
+    "aligned": 4805,
+    "expired_hole": 4805,
+    "protected_hole": 4805,
+    "stale": 4806
+  },
+  "source_sha256": "de43f67460aeb49fd879cb7db3d7d654a5f83e8d6ec466820573ef8a6255a7c6",
+  "timing": {
+    "first_pending": {
+      "n": 24026,
+      "p50_ms": 0.0021,
+      "p95_ms": 0.0077,
+      "p99_ms": 0.0143
+    },
+    "oracle": {
+      "n": 24026,
+      "p50_ms": 0.0062,
+      "p95_ms": 0.0329,
+      "p99_ms": 0.0922
+    },
+    "os": "Windows",
+    "plan": {
+      "n": 24026,
+      "p50_ms": 0.0572,
+      "p95_ms": 0.1774,
+      "p99_ms": 0.3914
+    },
+    "python": "3.12.16",
+    "total_s": 6.226
+  },
+  "unsafe_checkpoint_detection": {
+    "checkpoint": {
+      "f1": 0.0,
+      "fn": 11762,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tn": 12264,
+      "tp": 0
+    },
+    "earliest": {
+      "f1": 0.69147683,
+      "fn": 1199,
+      "fp": 8227,
+      "fpr": 0.67082518,
+      "precision": 0.56216072,
+      "recall": 0.89806155,
+      "tn": 4037,
+      "tp": 10563
+    },
+    "first_pending": {
+      "f1": 0.84459725,
+      "fn": 3164,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.73099813,
+      "tn": 12264,
+      "tp": 8598
+    },
+    "planned": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 12264,
+      "tp": 11762
+    }
+  }
+}

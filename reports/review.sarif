@@ -1,0 +1,45 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "offset-harbor",
+          "rules": [
+            {
+              "id": "R1",
+              "shortDescription": {
+                "text": "Verify contiguous offsets and ordered source fingerprints. Re-export both logs."
+              }
+            },
+            {
+              "id": "R2",
+              "shortDescription": {
+                "text": "No restart suffix protects every effect. Restore deduplication coverage or reconcile manually."
+              }
+            },
+            {
+              "id": "R3",
+              "shortDescription": {
+                "text": "Resolve missing, circular or inconsistent prerequisites before replay."
+              }
+            },
+            {
+              "id": "R4",
+              "shortDescription": {
+                "text": "Review the recovery budget, fencing epoch or observed state."
+              }
+            },
+            {
+              "id": "R5",
+              "shortDescription": {
+                "text": "Missing evidence. Supply a complete bounded ledger and watermarks."
+              }
+            }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}

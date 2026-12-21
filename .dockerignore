@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!requirements-build.txt
+!pyproject.toml
+!README.md
+!LICENSE
+!harbor/
+!harbor/*.py
+!harbor/py.typed
+**/__pycache__/
+**/*.key
+**/*.db*

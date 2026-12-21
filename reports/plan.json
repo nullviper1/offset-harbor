@@ -1,0 +1,45 @@
+{
+  "reference": "c4d87b49561fe597ed28c6a759860c56d4aad5f71387374b82022429cbdb7df0",
+  "target": "a46334a9ef0746064419c7f9536c8c0f51911053d111191e90c92d7f9ac1481f",
+  "decision": "pending",
+  "rules": [],
+  "risk": 0,
+  "reasons": [],
+  "positions": [
+    {
+      "partition": 0,
+      "lower": 1,
+      "upper": 1,
+      "checkpoint": 0,
+      "selected": 1,
+      "replay": 2,
+      "conflict": null
+    },
+    {
+      "partition": 1,
+      "lower": 1,
+      "upper": 1,
+      "checkpoint": 2,
+      "selected": 1,
+      "replay": 2,
+      "conflict": null
+    }
+  ],
+  "schedule": [
+    [
+      "reserve"
+    ],
+    [
+      "dispatch",
+      "prior"
+    ],
+    [
+      "notify"
+    ]
+  ],
+  "pending": 3,
+  "duration_ms": 2250,
+  "lag_ms": 250,
+  "cycle_or_waiting": [],
+  "expected": "e744c04d7cb66a57a0a085f27f91be1aa4a40a4e3258ace7472ad880eb8e3b0f"
+}

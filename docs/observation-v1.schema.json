@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "Hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "Nat": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Part": {
+      "maximum": 511,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "partition": {
+          "$ref": "#/$defs/Part"
+        },
+        "offset": {
+          "$ref": "#/$defs/Nat"
+        }
+      },
+      "required": [
+        "partition",
+        "offset"
+      ],
+      "title": "Position",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "reference": {
+      "$ref": "#/$defs/Hash"
+    },
+    "positions": {
+      "items": {
+        "$ref": "#/$defs/Position"
+      },
+      "maxItems": 512,
+      "title": "Positions",
+      "type": "array"
+    },
+    "ledger": {
+      "$ref": "#/$defs/Hash"
+    },
+    "lag_ms": {
+      "$ref": "#/$defs/Nat"
+    },
+    "exclusive": {
+      "title": "Exclusive",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reference",
+    "positions",
+    "ledger",
+    "lag_ms",
+    "exclusive"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

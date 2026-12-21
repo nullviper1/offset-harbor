@@ -1,0 +1,37 @@
+{
+  "$defs": {
+    "Code": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$",
+      "type": "string"
+    },
+    "Hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "reference": {
+      "$ref": "#/$defs/Hash"
+    },
+    "tenant": {
+      "$ref": "#/$defs/Code"
+    },
+    "audience": {
+      "$ref": "#/$defs/Code"
+    },
+    "generation": {
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "title": "Generation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference",
+    "tenant",
+    "audience",
+    "generation"
+  ],
+  "title": "Context",
+  "type": "object"
+}
