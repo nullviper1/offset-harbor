@@ -1,5 +1,7 @@
 # Offset Harbor
 
+[![CI](https://github.com/nullviper1/offset-harbor/actions/workflows/ci.yml/badge.svg)](https://github.com/nullviper1/offset-harbor/actions/workflows/ci.yml)
+
 **Which Kafka offset can the standby consumer start from without losing work or repeating an irreversible action?**
 
 An orders projection has already reserved stock for one request. A later reservation is still pending. The standby group's checkpoint says to replay both. Rewinding can repeat the first reservation after its deduplication key expires. Starting at the end skips the second one.
@@ -7,6 +9,10 @@ An orders projection has already reserved stock for one request. A later reserva
 Offset Harbor compares a bounded standby log with a business ledger, computes a safe next offset for each partition and rehearses the recovery in dependency order. It withholds the entire reset file if any partition has no safe start. An operator can roll back the rehearsal until the first new effect. After that, the reviewer must reconcile forward.
 
 The service writes only to local SQLite. It has no production Kafka connector, consumer credentials or permission to move traffic. The optional integration test creates its own isolated Kafka broker and runs a dry run.
+
+![Offset Harbor giving a safe next offset, and holding when protection has expired](docs/demo.png)
+
+*Drawn from the real output of `offset-harbor demo`.*
 
 ## See the decision
 
